@@ -184,3 +184,8 @@ maak je aan met de admin-sleutel (`POST /api/v1/issuers`), daar heb je deze rout
 - [docs/PLATFORM_INTEGRATION_GUIDE.md](docs/PLATFORM_INTEGRATION_GUIDE.md): korte versie voor platformen
 - [docs/PEPPOL_CREDIT_NOTE_REQUIREMENTS.md](docs/PEPPOL_CREDIT_NOTE_REQUIREMENTS.md): waar een Peppol-creditnota aan moet voldoen
 - [docs/examples.md](docs/examples.md): voorbeeldrequests
+
+## Licentie
+
+[MIT](LICENSE). Je mag de code vrij gebruiken, aanpassen en verspreiden, zonder enige garantie:
+wat je ermee boekt of aangeeft is jouw verantwoordelijkheid.
