@@ -1,0 +1,41 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Data: never commit bookkeeping documents, exports or database dumps
+/data/
+storage/
+pgdata/
+backups/
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.bak.*
+*.bak-*
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Misc
+*.log
+.DS_Store
+.idea/
+.vscode/
+.claude/

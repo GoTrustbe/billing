@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: invoicing_db
+      POSTGRES_USER: invoicing_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invoicing_user -d invoicing_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    # Only reachable from the host itself. Put a reverse proxy (nginx, Caddy) in front.
+    ports:
+      - "127.0.0.1:${API_PORT:-3005}:3005"
+    env_file: .env
+    environment:
+      DATABASE_URL: "postgresql+psycopg2://invoicing_user:${POSTGRES_PASSWORD}@postgres/invoicing_db"
+      STORAGE_ROOT: /data/invoicing
+    volumes:
+      - storage:/data/invoicing
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  storage:
